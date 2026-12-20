@@ -100,6 +100,7 @@ class Generate_Tag_Dialog(Operator):
     filepath: StringProperty(
         name="Upgrade Patches Filepath",
         description="The filepath to the patches we wish to use",
+        subtype="FILE_PATH"
     )
 
     def execute(self, context):
@@ -126,6 +127,7 @@ class Generate_Tag_Patches_Dialog(Operator):
     filepath: StringProperty(
         name="Source Filepath",
         description="The filepath to the source we wish to use",
+        subtype="FILE_PATH"
     )
 
     def execute(self, context):
@@ -147,6 +149,7 @@ class Generate_Tag_Donor_Dialog(Operator):
     filepath: StringProperty(
         name="Source Filepath",
         description="The filepath to the source we wish to use",
+        subtype="FILE_PATH"
     )
 
     def execute(self, context):

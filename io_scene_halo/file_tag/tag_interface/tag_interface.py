@@ -630,7 +630,7 @@ def get_fields(tag_stream, block_stream, tag_header, tag_block_header, field_nod
         field_size = 4
         if return_size:
             return field_size
-        struct_string = '%s4b' % endian_override
+        struct_string = '%s4B' % endian_override
         if unsigned_key:
             struct_string = uppercase_struct_letters(struct_string)
         if FILE_MODE == FileModeEnum.read:
@@ -1524,6 +1524,11 @@ def get_fields(tag_stream, block_stream, tag_header, tag_block_header, field_nod
                 if color_pad_result is None:
                     color_pad_result = 0
                 if result is not None:
+                    r_value = result.get('R', 0)
+                    g_value = result.get('G', 0)
+                    b_value = result.get('B', 0)
+
+                    result = {'R': r_value, 'G': g_value, 'B': b_value}
                     block_stream.write(struct.pack(struct_string, *reversed(result.values()), color_pad_result))
                 else:    
                     block_stream.write(struct.pack(struct_string, *field_default, color_pad_result))
@@ -2381,7 +2386,7 @@ def h1_single_tag():
     output_path = r"E:\Program Files (x86)\Steam\steamapps\common\Halo MCCEK\Halo Assets\1\Vanilla\tags\tutorial.scenario"
     tag_directory = r"E:\Program Files (x86)\Steam\steamapps\common\Halo MCCEK\Halo Assets\1\Vanilla\tags"
 
-    tag_dict = read_file(merged_defs, tag_directory, read_path, engine_tag=tag_common.EngineTag.H1Latest.value)
+    tag_dict = read_file(merged_defs, tag_directory, read_path, 0, engine_tag=tag_common.EngineTag.H1Latest.value)
     with open(os.path.join(os.path.dirname(output_path), "%s.json" % os.path.basename(output_path).rsplit(".", 1)[0]), 'w', encoding ='utf8') as json_file:
         json.dump(tag_dict, json_file, ensure_ascii = True, indent=4)
 
@@ -2406,7 +2411,7 @@ def h2_single_tag():
     output_path = r"E:\Program Files (x86)\Steam\steamapps\common\Halo MCCEK\Halo Assets\2\Vanilla\tags\h2_lens_flare.lens_flare"
     tag_directory = r"E:\Program Files (x86)\Steam\steamapps\common\Halo MCCEK\Halo Assets\2\Vanilla\tags"
 
-    tag_dict = read_file(merged_defs, tag_directory, read_path)
+    tag_dict = read_file(merged_defs, tag_directory, read_path, 0)
     with open(os.path.join(os.path.dirname(output_path), "%s.json" % os.path.basename(output_path).rsplit(".", 1)[0]), 'w', encoding ='utf8') as json_file:
         json.dump(tag_dict, json_file, ensure_ascii = True, indent=4)
 
@@ -2458,7 +2463,7 @@ def h1_directory():
                     output_path = os.path.join(output_dir, file)
 
                     try:
-                        tag_dict = read_file(merged_defs, input_dir, read_path, engine_tag=tag_common.EngineTag.H1Latest.value)
+                        tag_dict = read_file(merged_defs, input_dir, read_path, 0, engine_tag=tag_common.EngineTag.H1Latest.value)
                         if DUMP_JSON:
                             try:
                                 json_filename = os.path.basename(output_path).rsplit(".", 1)[0] + ".json"
@@ -2527,7 +2532,7 @@ def h2_directory():
                     output_path = os.path.join(output_dir, file)
 
                     try:
-                        tag_dict = read_file(merged_defs, input_dir, read_path)
+                        tag_dict = read_file(merged_defs, input_dir, read_path, 0)
                         
                         if DUMP_JSON:
                             try:
@@ -2799,7 +2804,7 @@ def print_skeleton_info():
     read_path = r"E:\Program Files (x86)\Steam\steamapps\common\Halo MCCEK\Halo Assets\1\Vanilla\tags\characters\cyborg\cyborg.gbxmodel"
     tag_directory = r"E:\Program Files (x86)\Steam\steamapps\common\Halo MCCEK\Halo Assets\1\Vanilla\tags"
 
-    tag_dict = read_file(merged_defs, tag_directory, read_path, engine_tag=tag_common.EngineTag.H1Latest.value)
+    tag_dict = read_file(merged_defs, tag_directory, read_path, 0, engine_tag=tag_common.EngineTag.H1Latest.value)
     node_count = len(tag_dict["Data"]["nodes"])
     node_checksum = tag_dict["Data"]["node list checksum"]
     print("(%s, %s): (" % (node_count, node_checksum))
@@ -2809,9 +2814,9 @@ def print_skeleton_info():
 def process_tag(read_path, tag_directory, read_engine=tag_common.EngineTag.H1Latest.value, write_engine=tag_common.EngineTag.H1Latest.value):
     h1_output_dir = os.path.join(os.path.dirname(tag_common.h1_defs_directory), "h1_merged_output")
     h1_merged_defs = h1.generate_defs(tag_common.h1_defs_directory, h1_output_dir)
-
+    
     h2_output_dir = os.path.join(os.path.dirname(tag_common.h2_defs_directory), "h2_merged_output")
-    h2_merged_defs = h1.generate_defs(tag_common.h2_defs_directory, h2_output_dir)
+    h2_merged_defs = h2.generate_defs(tag_common.h2_defs_directory, h2_output_dir)
 
     read_merged_defs = h1_merged_defs
     if read_engine is not tag_common.EngineTag.H1Latest.value:
@@ -2821,5 +2826,5 @@ def process_tag(read_path, tag_directory, read_engine=tag_common.EngineTag.H1Lat
     if write_engine is not tag_common.EngineTag.H1Latest.value:
         write_merged_defs = h2_merged_defs
 
-    tag_dict = read_file(read_merged_defs, tag_directory, read_path, engine_tag=read_engine)
+    tag_dict = read_file(read_merged_defs, tag_directory, read_path, 0, engine_tag=read_engine)
     write_file(write_merged_defs, tag_dict, obfuscation_buffer_prepare(), None, engine_tag=write_engine)

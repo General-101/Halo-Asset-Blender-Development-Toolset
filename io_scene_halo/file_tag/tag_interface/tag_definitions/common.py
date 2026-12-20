@@ -140,7 +140,7 @@ def merge_layouts(parent_layout, child_layout):
         if parent_fs is None and latest_parent_version:
             parent_fs = parent_fieldsets.get(latest_parent_version)
 
-        if parent_fs:
+        if parent_fs is not None:
             for elem in reversed(list(parent_fs)):
                 child_fs.insert(0, deepcopy(elem))
 
