@@ -1300,16 +1300,43 @@ def set_ass_material_properties(ass_mat, mat):
         elif string.startswith("BM_LMRES"):
             lmres_string_args = string.split()
             lmres_count = len(lmres_string_args) - 1
-            mat.ass_jms.lightmap_res = float(lmres_string_args[1])
-            mat.ass_jms.photon_fidelity = int(lmres_string_args[2])
+
+            if lmres_count >= 1:
+                mat.ass_jms.lightmap_res = float(lmres_string_args[1])
+
+            if lmres_count >= 2:
+                mat.ass_jms.photon_fidelity = int(lmres_string_args[2])
+
+            rtc = 0.0
+            gtc = 0.0
+            btc = 0.0
             if lmres_count >= 3:
-                transparent_color = float(lmres_string_args[3])
-                mat.ass_jms.two_sided_transparent_tint = (transparent_color, transparent_color, transparent_color)
-            else:
-                mat.ass_jms.two_sided_transparent_tint = (float(lmres_string_args[3]), float(lmres_string_args[4]), float(lmres_string_args[5]))
+                rtc = float(lmres_string_args[3])
+
+            if lmres_count >= 4:
+                gtc = float(lmres_string_args[4])
+
+            if lmres_count >= 5:
+                btc = float(lmres_string_args[5])
+
+            mat.ass_jms.two_sided_transparent_tint = (rtc, gtc, btc)
             if lmres_count >= 6:
                 mat.ass_jms.override_lightmap_transparency = int(lmres_string_args[6])
-                mat.ass_jms.additive_transparency = (float(lmres_string_args[7]), float(lmres_string_args[8]), float(lmres_string_args[9]))
+
+            rat = 0.0
+            gat = 0.0
+            bat = 0.0
+            if lmres_count >= 7:
+                rat = float(lmres_string_args[7])
+
+            if lmres_count >= 8:
+                gat = float(lmres_string_args[8])
+
+            if lmres_count >= 9:
+                bat = float(lmres_string_args[9])
+
+            mat.ass_jms.additive_transparency = (rat, gat, bat)
+            if lmres_count >= 10:
                 mat.ass_jms.use_shader_gel = int(lmres_string_args[10])
             if lmres_count >= 11:
                 mat.ass_jms.ignore_default_res_scale = int(lmres_string_args[11])

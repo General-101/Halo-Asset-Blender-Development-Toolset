@@ -100,7 +100,7 @@
       <RealPoint3D CStyleName="position" pascalStyleName="Position" name="position" tag="poin" />
       <RealEulerAngles3D CStyleName="rotation" pascalStyleName="Rotation" name="rotation" tag="orie" />
       <Real CStyleName="scale" pascalStyleName="Scale" name="scale" tag="scal" />
-      <WordFlags>
+      <WordFlags CStyleName="transform_flags" pascalStyleName="TransformFlags" name="transform flags">
         <Options regolithID="enum:object_datum_transform_flags" CStyleName="object_datum_transform_flags" pascalStyleName="ObjectDatumTransformFlags">
           <Bit name="mirrored" CStyleName="mirrored_bit" pascalStyleName="MirroredBit" />
         </Options>
@@ -117,7 +117,7 @@
         </Options>
       </CharEnum>
       <Pad sizeOfSource="1*sizeof(char)" length="1" />
-      <ShortBlockIndex tag="ugly" />
+      <ShortBlockIndex StyleName="editor_folder_index" pascalStyleName="EditorFolderIndex" name="editor folder index" tag="ugly" />
     </FieldSet>
     <FieldSet version="1" sizeofValue="48" sizeofSource="sizeof(s_scenario_object_datum)" isLatest="true">
       <Custom name="SCENARIO_OBJECT_EDIT_ID" tag="obed" />
@@ -127,7 +127,7 @@
       <RealPoint3D CStyleName="position" pascalStyleName="Position" name="position" tag="poin" />
       <RealEulerAngles3D CStyleName="rotation" pascalStyleName="Rotation" name="rotation" tag="orie" />
       <Real CStyleName="scale" pascalStyleName="Scale" name="scale" tag="scal" />
-      <WordFlags>
+      <WordFlags CStyleName="transform_flags" pascalStyleName="TransformFlags" name="transform flags">
         <OptionsXRef>enum:object_datum_transform_flags</OptionsXRef>
       </WordFlags>
       <WordBlockFlags CStyleName="manual_bsp_flags" pascalStyleName="ManualBspFlags" name="manual bsp flags" readOnly="true" tag="mbsp" />
@@ -138,7 +138,7 @@
         <OptionsXRef>enum:object_bsp_placement_policy</OptionsXRef>
       </CharEnum>
       <Pad sizeOfSource="1*sizeof(char)" length="1" />
-      <ShortBlockIndex tag="ugly" blockReference="block:g_scenario_editor_folder" />
+      <ShortBlockIndex StyleName="editor_folder_index" pascalStyleName="EditorFolderIndex" name="editor folder index" tag="ugly" blockReference="block:g_scenario_editor_folder" />
     </FieldSet>
   </Layout>
   <Layout regolithID="structure:scenario_object_permutation" tag="sper" internalName="scenario_object_permutation_struct" backingBlockInternalName="scenario_object_permutation_struct_block" name="scenario_object_permutation_struct">
@@ -192,8 +192,8 @@
   <Layout regolithID="block:scenario_object_names" internalName="scenario_object_names_block" name="scenario_object_names_block">
     <FieldSet version="0" sizeofValue="36" sizeofSource="sizeof(struct scenario_object_name)" isLatest="true">
       <String CStyleName="name" pascalStyleName="Name" name="name" blockNameSource="true" />
-      <ShortBlockIndex />
-      <CustomShortBlockIndex />
+      <ShortBlockIndex CStyleName="object_type" pascalStyleName="ObjectType" name="object type" />
+      <CustomShortBlockIndex CStyleName="placement_index" pascalStyleName="PlacementIndex" name="placement index" />
     </FieldSet>
   </Layout>
   <Layout regolithID="block:dont_use_me_scenario_environment_object" internalName="dont_use_me_scenario_environment_object_block" name="dont_use_me_scenario_environment_object_block">

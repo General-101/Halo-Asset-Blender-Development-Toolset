@@ -2407,8 +2407,8 @@ def h2_single_tag():
     output_dir = os.path.join(os.path.dirname(tag_common.h2_defs_directory), "h2_merged_output")
     merged_defs = h2.generate_defs(tag_common.h2_defs_directory, output_dir)
 
-    read_path = r"E:\Program Files (x86)\Steam\steamapps\common\Halo MCCEK\Halo Assets\2\Vanilla\tags\h1_lens_flare.lens_flare"
-    output_path = r"E:\Program Files (x86)\Steam\steamapps\common\Halo MCCEK\Halo Assets\2\Vanilla\tags\h2_lens_flare.lens_flare"
+    read_path = r"E:\Program Files (x86)\Steam\steamapps\common\Halo MCCEK\Halo Assets\2\Vanilla\tags\tag1.scenario"
+    output_path = r"E:\Program Files (x86)\Steam\steamapps\common\Halo MCCEK\Halo Assets\2\Vanilla\tags\tag2.scenario"
     tag_directory = r"E:\Program Files (x86)\Steam\steamapps\common\Halo MCCEK\Halo Assets\2\Vanilla\tags"
 
     tag_dict = read_file(merged_defs, tag_directory, read_path, 0)
@@ -2815,7 +2815,7 @@ def process_tag(read_path, tag_directory, read_engine=tag_common.EngineTag.H1Lat
     h1_output_dir = os.path.join(os.path.dirname(tag_common.h1_defs_directory), "h1_merged_output")
     h1_merged_defs = h1.generate_defs(tag_common.h1_defs_directory, h1_output_dir)
     
-    h2_output_dir = os.path.join(os.path.dirname(tag_common.h2_defs_directory), "h2_merged_output")
+    h2_output_dir = os.path.join(os.path.dirname(tag_common.h1_defs_directory), "h2_merged_output")
     h2_merged_defs = h2.generate_defs(tag_common.h2_defs_directory, h2_output_dir)
 
     read_merged_defs = h1_merged_defs
